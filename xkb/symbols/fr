@@ -1,19 +1,36 @@
 // French keyboard layout customizations.
 //
 // Apply with: https://xkbcommon.org/doc/current/custom-configuration.html
+// Base file: /usr/share/X11/xkb/symbols/fr
 
 default partial alphanumeric_keys
 xkb_symbols { include "fr(basic)" };
 
 // Ergo‑L customization
-// Same as regular Ergo‑L, but with arrow keys added under the pinkies in the
-// symbols (AltGr) layer.
+// Same as regular Ergo‑L, but with a few additions:
+// - ©™®★ added under the number keys in the dead key (★) layer
+// - arrow keys added under the pinkies in the symbols (AltGr) layer
 //
 // Project page: https://ergol.org
 // Author: NuclearSquid (huge thanks to Fabien Cazenave and the “Ergonauts”)
 // Version: 1.0.0
 //
 // In the following figures, a `*` preceding another character denotes a dead key.
+//
+// Base layer + Typography (dead key ★, implemented via ISO_Level5_Latch)
+// ╭╌╌╌╌╌┰─────┬─────┬─────┬─────┬─────┰─────┬─────┬─────┬─────┬─────┰╌╌╌╌╌┬╌╌╌╌╌╮
+// ┆ ~   ┃ € ‚ │ « ‘ │ » ’ │ $   │ %   ┃ ^   │ & ® │ * ★ │ #   │ @   ┃ _ – ┆ + ± ┆
+// ┆ `   ┃ 1 „ │ 2 “ │ 3 ” │ 4 ¢ │ 5 ‰ ┃ 6 © │ 7 ™ │ 8 § │ 9 ¶ │ 0 ° ┃ / ÷ ┆ = ≠ ┆
+// ╰╌╌╌╌╌╂─────┼─────┼─────┼─────┼─────╂─────┼─────┼─────┼─────┼─────╂╌╌╌╌╌┼╌╌╌╌╌┤
+//       ┃ Q   │ C   │ O   │ P   │ W   ┃ J   │ M   │ D _ │ ! ¡ │ Y   ┃ {   ┆ }   ┆
+//       ┃   â │   ç │   œ │   ô │     ┃     │   µ │   _ │*★*¨ │   û ┃ [   ┆ ]   ┆
+//       ┠─────┼─────┼─────┼─────┼─────╂─────┼─────┼─────┼─────┼─────╂╌╌╌╌╌┼╌╌╌╌╌┤
+//       ┃ A   │ S   │ E   │ N   │ F   ┃ L   │ R   │ T   │ I   │ U   ┃ "   ┆ |   ┆
+//       ┃   à │   é │   è │   ê │   ñ ┃   ( │   ) │   î │   ï │   ù ┃ '   ┆ \   ┆
+// ╭╌╌╌╌╌╂─────┼─────┼─────┼─────┼─────╂─────┼─────┼─────┼─────┼─────╂╌╌╌╌╌┴╌╌╌╌╌╯
+// ┆ >   ┃ Z   │ X   │ ? ¿ │ V   │ B   ┃ :   │ H   │ G   │ ; • │ K   ┃
+// ┆ <   ┃   æ │   ß │ - ‑ │   – │   — ┃ . … │     │  *µ │ , · │     ┃
+// ╰╌╌╌╌╌┸─────┴─────┴─────┴─────┴─────┸─────┴─────┴─────┴─────┴─────┚
 //
 // Symbols layer (AltGr)
 // ╭╌╌╌╌╌┰─────┬─────┬─────┬─────┬─────┰─────┬─────┬─────┬─────┬─────┰╌╌╌╌╌┬╌╌╌╌╌╮
@@ -35,7 +52,12 @@ xkb_symbols "ergol_lw" {
     include "fr(ergol)"
     name[group1]= "French (Ergo‑L, laomaiweng variant)";
 
-    // Pinky keys
+    // Number keys
+    key <AE06> {[ 6               , asciicircum     , U2086           , U2076           , copyright       , VoidSymbol      ]}; // 6 ^ ₆ ⁶ ©
+    key <AE07> {[ 7               , ampersand       , U2087           , U2077           , trademark       , registered      ]}; // 7 & ₇ ⁷ ™ ®
+    key <AE08> {[ 8               , asterisk        , U2088           , U2078           , section         , U2605           ]}; // 8 * ₈ ⁸ § ★
+
+    // Arrow keys
     key <AD11> {[ bracketleft     , braceleft       , U2193           , U21D3           , VoidSymbol      , VoidSymbol      ]}; // [ { ↓ ⇓
     key <AD12> {[ bracketright    , braceright      , U2191           , U21D1           , VoidSymbol      , VoidSymbol      ]}; // ] } ↑ ⇑
     key <AC11> {[ apostrophe      , quotedbl        , U2190           , U21D0           , VoidSymbol      , VoidSymbol      ]}; // ' " ← ⇐
